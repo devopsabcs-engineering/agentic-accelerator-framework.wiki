@@ -409,3 +409,8 @@ now deploy yields:
 
 <img width="2560" height="1392" alt="image" src="https://github.com/user-attachments/assets/5478589f-7f25-4c5e-8684-09fcfc3269d8" />
 
+back to copilot:
+
+<img width="2560" height="1392" alt="image" src="https://github.com/user-attachments/assets/f1390582-9380-4d6b-ae01-2d982c326f6a" />
+
+
