@@ -264,6 +264,6 @@ fix as per usual any of the issues
 <img width="2560" height="1392" alt="image" src="https://github.com/user-attachments/assets/90493d14-c3e9-4366-b53b-abcd27ded98c" />
 
 
+eventually will have stabilized both bootsrap scripts
 
-
-
+<img width="2082" height="977" alt="image" src="https://github.com/user-attachments/assets/26096f52-47e4-4938-8ad8-84b797a66dc1" />
