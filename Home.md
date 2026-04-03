@@ -413,4 +413,7 @@ back to copilot:
 
 <img width="2560" height="1392" alt="image" src="https://github.com/user-attachments/assets/f1390582-9380-4d6b-ae01-2d982c326f6a" />
 
+we should decide to lean towards seperate resource group for each of the 5 apps:
+
+<img width="2560" height="1392" alt="image" src="https://github.com/user-attachments/assets/e598163b-0c38-4575-8640-e6969c44c2c4" />
 
