@@ -290,3 +290,7 @@ we will go with option A
 <img width="2560" height="1392" alt="image" src="https://github.com/user-attachments/assets/50f0e745-9a3f-4c40-8663-69db00a5a06b" />
 
 <img width="2560" height="1392" alt="image" src="https://github.com/user-attachments/assets/47815fef-8d75-4a4a-bb67-2e358e8c6ec4" />
+
+then click generate and set the secret
+
+<img width="2560" height="1392" alt="image" src="https://github.com/user-attachments/assets/d2241a48-16eb-411c-8985-22e4209ddb3c" />
