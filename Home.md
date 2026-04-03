@@ -45,4 +45,8 @@ c# then python then java
 
 <img width="2082" height="977" alt="image" src="https://github.com/user-attachments/assets/9e738fc4-bc15-4e5a-ac6d-9c89e0167c6a" />
 
+now launching screenshot gen
+
+<img width="2082" height="977" alt="image" src="https://github.com/user-attachments/assets/47a7e5f1-7c34-4715-bd95-26a03047d1d8" />
+
 
