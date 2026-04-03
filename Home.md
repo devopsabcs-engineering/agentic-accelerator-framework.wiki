@@ -250,4 +250,18 @@ in this case 1st 2 demo apps got created but jammed:
 so we are fixing it in vscode
 <img width="2560" height="1392" alt="image" src="https://github.com/user-attachments/assets/43423ffd-f7f4-4db8-9575-9397619bb3cb" />
 
+can even ask for next step
+
+<img width="2560" height="1392" alt="image" src="https://github.com/user-attachments/assets/bd0355e4-6459-4563-9e86-330cf3f141be" />
+
+which should be setup oidc script
+
+<img width="2082" height="977" alt="image" src="https://github.com/user-attachments/assets/f6d12af2-100c-4727-b36c-6f2b1e58677a" />
+
+fix as per usual any of the issues
+
+<img width="484" height="603" alt="image" src="https://github.com/user-attachments/assets/8640f57c-5a14-478d-afcb-cd92b534e2f8" />
+
+
+
 
