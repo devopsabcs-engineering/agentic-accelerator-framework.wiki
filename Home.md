@@ -49,4 +49,11 @@ now launching screenshot gen
 
 <img width="2082" height="977" alt="image" src="https://github.com/user-attachments/assets/47a7e5f1-7c34-4715-bd95-26a03047d1d8" />
 
+Even power BI generated !
+
+<img width="2560" height="1392" alt="image" src="https://github.com/user-attachments/assets/ba88aa6f-8c1a-47ae-9e57-57d98cdf01af" />
+
+and labs and lab folder
+
+<img width="2560" height="1392" alt="image" src="https://github.com/user-attachments/assets/57aef4ee-4562-46bb-a3f6-bb4843b93f51" />
 
