@@ -260,7 +260,9 @@ which should be setup oidc script
 
 fix as per usual any of the issues
 
-<img width="484" height="603" alt="image" src="https://github.com/user-attachments/assets/8640f57c-5a14-478d-afcb-cd92b534e2f8" />
+
+<img width="2560" height="1392" alt="image" src="https://github.com/user-attachments/assets/90493d14-c3e9-4366-b53b-abcd27ded98c" />
+
 
 
 
