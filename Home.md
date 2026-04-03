@@ -403,17 +403,31 @@ than in parallel, resulting in longer execution times:
 
 
 
-## continue hands on fixes and learnings
+## Continued Hands-On Fixes and Learnings
 
-now deploy yields:
+After the initial deploy-all run, further iteration is needed to resolve
+remaining deployment failures and refine the infrastructure approach.
 
-<img width="2560" height="1392" alt="image" src="https://github.com/user-attachments/assets/5478589f-7f25-4c5e-8684-09fcfc3269d8" />
+### Deployment Error Analysis
 
-back to copilot:
+The deploy-all workflow completes, but individual app deployments surface
+errors related to Azure resource provisioning. The Actions log reveals the
+specific failure points:
 
-<img width="2560" height="1392" alt="image" src="https://github.com/user-attachments/assets/f1390582-9380-4d6b-ae01-2d982c326f6a" />
+<img alt="GitHub Actions deploy-all workflow run results showing deployment errors for individual demo apps — Azure resource provisioning failures with error details in the job log" src="https://github.com/user-attachments/assets/5478589f-7f25-4c5e-8684-09fcfc3269d8" />
 
-we should decide to lean towards seperate resource group for each of the 5 apps:
+Returning to VS Code, Copilot assists with diagnosing the deployment errors
+and recommending fixes based on the error output:
 
-<img width="2560" height="1392" alt="image" src="https://github.com/user-attachments/assets/e598163b-0c38-4575-8640-e6969c44c2c4" />
+<img alt="VS Code Copilot Chat analyzing the deploy-all workflow failure — providing diagnosis of Azure resource provisioning errors and suggesting infrastructure configuration changes" src="https://github.com/user-attachments/assets/f1390582-9380-4d6b-ae01-2d982c326f6a" />
+
+### Resource Group Strategy — Separate Groups per App
+
+A key architectural decision emerges: should all 5 demo apps share a single
+resource group, or should each app get its own? The decision is to use
+**separate resource groups** for each of the 5 demo apps. This approach
+provides cleaner resource isolation, independent lifecycle management, and
+easier cost tracking per application:
+
+<img alt="VS Code Copilot Chat showing the resource group strategy decision — recommending separate resource groups for each of the 5 demo apps for isolation, lifecycle management, and cost tracking" src="https://github.com/user-attachments/assets/e598163b-0c38-4575-8640-e6969c44c2c4" />
 
