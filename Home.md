@@ -167,5 +167,12 @@ and no screenshot yet!!!
 finally both repos have no tags and perhaps no description AND no links e.g. to the lab github pages in the about section top right of github repo:
 <img width="2560" height="1392" alt="image" src="https://github.com/user-attachments/assets/aa361b08-b259-473b-929b-9764992f3bc2" />
 
+### Next critical next steps MANUAL
+
+run deploy all DEMO apps
+
+<img width="2560" height="1392" alt="image" src="https://github.com/user-attachments/assets/8b877fd7-abee-4542-b273-0edf800f5e8a" />
+
+
 
 
