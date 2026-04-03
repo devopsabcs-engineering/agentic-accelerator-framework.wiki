@@ -164,4 +164,8 @@ we see the lab fully done but with mermaid issues running diagrams
 
 and no screenshot yet!!!
 
+finally both repos have no tags and perhaps no description AND no links e.g. to the lab github pages in the about section top right of github repo:
+<img width="2560" height="1392" alt="image" src="https://github.com/user-attachments/assets/aa361b08-b259-473b-929b-9764992f3bc2" />
+
+
 
