@@ -402,3 +402,10 @@ than in parallel, resulting in longer execution times:
 >    domains.
 
 
+
+## continue hands on fixes and learnings
+
+now deploy yields:
+
+<img width="2560" height="1392" alt="image" src="https://github.com/user-attachments/assets/5478589f-7f25-4c5e-8684-09fcfc3269d8" />
+
