@@ -16,4 +16,8 @@ while monitoring it in vs code as well
 
 <img width="2082" height="977" alt="image" src="https://github.com/user-attachments/assets/34f2ab2e-9689-4b15-93ac-b2a154f6f68d" />
 
+will use subagents as a lot of work
+
+<img width="2082" height="977" alt="image" src="https://github.com/user-attachments/assets/3b4e7a05-fcee-4cbc-8293-63365444c647" />
+
 
