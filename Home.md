@@ -272,3 +272,8 @@ eventually will have stabilized both bootsrap scripts
 it's important that these scripts are idempotent as per:
 
 <img width="2560" height="1392" alt="image" src="https://github.com/user-attachments/assets/0d2c151c-2727-420a-b1c8-41f7f15d3b4a" />
+
+also of note needed to do subscription spoke app registration as e.g. resource group not yet created --- chicken or egg problem  --- not sure if that was best solution from a security point of view --- perhaps ok for a poc...
+
+<img width="2082" height="977" alt="image" src="https://github.com/user-attachments/assets/7c529c65-3c71-4fa8-bf47-52df6a2e0817" />
+
