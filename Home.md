@@ -1,3 +1,11 @@
 Welcome to the agentic-accelerator-framework wiki!
 
 DIY: Build the Code Quality Domain
+
+let us try it in copilot automode
+
+<img width="2082" height="977" alt="image" src="https://github.com/user-attachments/assets/e8a5b151-f1ed-4610-b56f-dc9c026441b6" />
+
+while monitoring it in vs code as well 
+<img width="2560" height="1392" alt="image" src="https://github.com/user-attachments/assets/5ea33cc3-9894-479a-be27-33ffcb1c5814" />
+ or in newly created repos
