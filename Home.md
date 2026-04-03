@@ -431,8 +431,18 @@ easier cost tracking per application:
 
 <img alt="VS Code Copilot Chat showing the resource group strategy decision — recommending separate resource groups for each of the 5 demo apps for isolation, lifecycle management, and cost tracking" src="https://github.com/user-attachments/assets/e598163b-0c38-4575-8640-e6969c44c2c4" />
 
-finally took many iteratiuons to get deployment of 5 apps to work:
+### Deployment Stabilization
 
-<img width="2560" height="1392" alt="image" src="https://github.com/user-attachments/assets/3964d136-d81f-488b-8963-a0db0c399cdd" />
+After multiple iterations of fixing Bicep templates, adjusting OIDC scopes,
+resolving resource naming conflicts, and updating the deploy workflows, all 5
+demo apps finally deploy successfully. The deploy-all workflow run confirms
+green status across all jobs:
 
-it may be wise to see diff between initial commit and final commit of the code quality demo scan repo to see effectively all the changes needed from initial commit to get the intial scaffolded code to work to see how to improve that scaffolding agent (and/or skill)
+<img alt="GitHub Actions deploy-all workflow run showing all 5 demo app deployments completing successfully — all jobs green after multiple iterations of infrastructure and workflow fixes" src="https://github.com/user-attachments/assets/3964d136-d81f-488b-8963-a0db0c399cdd" />
+
+> **Improvement opportunity:** Compare the diff between the initial scaffolded
+> commit and the final working commit of `code-quality-scan-demo-app` to
+> catalog every fix that was needed. This delta reveals exactly where the
+> `DomainScaffolder` agent (and the `domain-scaffolding` skill) should be
+> improved to reduce the number of manual iterations required in future
+> scaffold runs.
