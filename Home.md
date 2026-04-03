@@ -243,5 +243,11 @@ fix bootstrap issue you may see
 
 <img width="2082" height="977" alt="image" src="https://github.com/user-attachments/assets/a3f6f69e-6a8f-4ba8-9c3c-464e315b249b" />
 
+in this case 1st 2 demo apps got created but jammed:
+
+<img width="2560" height="1392" alt="image" src="https://github.com/user-attachments/assets/4cd42f9f-19fe-48e4-bd03-1afc8cc9c345" />
+
+so we are fixing it in vscode
+<img width="2560" height="1392" alt="image" src="https://github.com/user-attachments/assets/43423ffd-f7f4-4db8-9575-9397619bb3cb" />
 
 
