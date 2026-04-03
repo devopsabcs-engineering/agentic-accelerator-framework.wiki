@@ -283,4 +283,7 @@ finally ready to deploy all and deal with those issues:
 
 <img width="2560" height="1392" alt="image" src="https://github.com/user-attachments/assets/542d63ab-922b-4315-b981-dc99814e111d" />
 
+we will go with option A
+
+<img width="2560" height="1392" alt="image" src="https://github.com/user-attachments/assets/c2e24c1c-e319-4791-a7c8-47a4d086db78" />
 
