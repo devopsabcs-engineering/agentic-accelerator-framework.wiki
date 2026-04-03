@@ -27,5 +27,12 @@ going at it
 
 <img width="2082" height="977" alt="image" src="https://github.com/user-attachments/assets/ff6c7871-106d-4fcf-8892-9f625ccb423e" />
 
+stuff getting created
+
+<img width="2560" height="1392" alt="image" src="https://github.com/user-attachments/assets/729c35e5-1da4-4eb5-84ea-9adbf30244db" />
+
+not yet in workshop repo
+
+<img width="2560" height="1392" alt="image" src="https://github.com/user-attachments/assets/2ac05a05-56bb-4adb-93f0-edb17aaa7bea" />
 
 
