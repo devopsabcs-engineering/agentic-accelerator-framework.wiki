@@ -312,4 +312,9 @@ now working but for efficiency deployment of all 5 apps should be in parralel!!!
 <img width="2560" height="1392" alt="image" src="https://github.com/user-attachments/assets/a51ee540-933c-4ac5-946b-1cea822f61c5" />
 
 
+CRITICAL observation clearly missing in domain scaffolding as well:
+```text
+deploy all now working but 2 important observations -- should run in parrallel all 5 app deployments -- deploy all should fail if any of them failed instead of showing green for all: actually only 1 partially succeeded as per   --- last but not least we should push to github workflow summary all the links of the actual apps and as we did for acceibility and finops domain -- have wikis and screenshots for each of the apps in their respective repos
+```
+
 
