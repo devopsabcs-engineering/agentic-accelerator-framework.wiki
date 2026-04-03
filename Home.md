@@ -297,3 +297,10 @@ then click generate and set the secret
 
 <img width="2560" height="1392" alt="image" src="https://github.com/user-attachments/assets/8fbe94d6-f060-480d-a38e-66e876c7b78e" />
 
+another key learning from 1st iteration -- sample app repos don't have deploy.yml workflows
+
+<img width="2560" height="1392" alt="image" src="https://github.com/user-attachments/assets/4cf14440-1e48-459b-8c3e-ff81b03d6289" />
+
+
+<img width="2560" height="1392" alt="image" src="https://github.com/user-attachments/assets/54da3d71-969b-4b89-bd9d-b0450216ac15" />
+
