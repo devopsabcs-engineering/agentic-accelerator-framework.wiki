@@ -449,4 +449,178 @@ green status across all jobs:
 
 ## Auto documentation of first iteration to fix workshop with labs
 
-let copilot enter info here
+This section documents the agentic process of fixing the Code Quality workshop labs to be executable by students. A Copilot CLI agent (`claude-opus-4.6`) was used to systematically identify, fix, and verify all issues — focusing on the GitHub lab track first (ADO labs deferred).
+
+### Approach
+
+The agent followed a structured process:
+1. **Explore** — Read all lab files, manifest, scripts, and demo-app structure
+2. **Identify issues** — Catalog every blocker preventing student execution
+3. **Fix infrastructure** — Update `capture-screenshots.ps1` and `screenshot-manifest.json`
+4. **Capture & verify** — Run the script, OCR-verify each screenshot
+5. **Fix lab content** — Update markdown for correctness and add screenshots
+6. **Document** — Record all findings for scaffolder improvement
+
+### Issues Found and Fixed
+
+#### Issue 1: Screenshot manifest used Unix shell commands (HIGH)
+
+**Problem:** The `screenshot-manifest.json` commands used Unix-only syntax:
+- `head -40`, `tail -10`, `head -30` (not available in PowerShell)
+- `cat file` (alias exists but inconsistent)
+- `2>/dev/null` (PowerShell uses `2>$null`)
+- `cd dir && cmd` (works in PS7 but fragile)
+- `/tmp/` paths (Windows uses `$env:TEMP`)
+
+**Fix:** Replaced all commands with PowerShell equivalents:
+- `head -N` → `Select-Object -First N`
+- `tail -N` → `Select-Object -Last N`
+- `cat` → `Get-Content`
+- `cd dir && cmd` → `Set-Location dir; cmd`
+- `/tmp/` → `$env:TEMP`
+
+**Scaffolder improvement:** The `domain-scaffolding` skill should detect the target OS and generate platform-appropriate commands. Consider using PowerShell Core (cross-platform) as the default shell for all manifest commands.
+
+#### Issue 2: Manifest commands assumed demo-app dirs in CWD (HIGH)
+
+**Problem:** Commands like `cd cq-demo-app-004 && npx eslint src/` assumed the screenshot script runs from the demo-app repo root. But `capture-screenshots.ps1` is in the workshop repo, and `cq-demo-app-*` directories are in a separate `code-quality-scan-demo-app` repository.
+
+**Fix:**
+- Added `workingDir: "demo-app"` field to manifest entries that need the demo-app CWD
+- Updated `capture-screenshots.ps1` to accept `-DemoAppDir` parameter
+- Script auto-detects the demo-app repo as a sibling directory using the `scannerRepo` manifest field
+- `Invoke-FreezeScreenshot` prepends `Set-Location` to the temp script when `workingDir` is set
+
+**Scaffolder improvement:** The skill should understand the two-repo architecture (workshop + demo-app) and generate manifest commands with explicit working directory context. The `scannerRepo` field exists but was not used by the capture script.
+
+#### Issue 3: Python tools (ruff, lizard) not found in child processes (HIGH)
+
+**Problem:** The `capture-screenshots.ps1` script spawns child `pwsh` processes via `freeze --execute`. These child processes don't inherit the parent's modified PATH. The script attempted to resolve the Python Scripts directory using `site.getuserbase()`, but on Windows Store Python the actual Scripts dir is at `<userbase>/Python313/Scripts` — not `<userbase>/Scripts`.
+
+**Fix:** Changed PATH detection to derive the Scripts directory from `pip show ruff` output:
+```powershell
+$ruffLocation = pip show ruff | Select-String "Location:" | ...
+$pyVerDir = Split-Path $ruffLocation -Parent  # e.g., .../Python313
+$candidate = Join-Path $pyVerDir "Scripts"     # e.g., .../Python313/Scripts
+```
+The preamble in `Invoke-FreezeScreenshot` now injects the PATH into child processes.
+
+**Scaffolder improvement:** The capture script should not assume `ruff`/`lizard` are globally on PATH. Use `python -m ruff` and `python -m lizard` as fallbacks, or document the PATH requirement in Lab 00.
+
+#### Issue 4: Missing ESLint config in cq-demo-app-004 (HIGH)
+
+**Problem:** The TypeScript Next.js demo app was scaffolded without an `eslint.config.mjs`. ESLint v9+ requires flat config format. Running `npx eslint src/` produced:
+> *"ESLint couldn't find an eslint.config.{js|mjs|cjs} file"*
+
+The `package.json` had `eslint` and `eslint-config-next` as devDependencies, but no config file to use them.
+
+**Fix:** Created `cq-demo-app-004/eslint.config.mjs`:
+```javascript
+import { FlatCompat } from "@eslint/eslintrc";
+const eslintConfig = [
+  ...compat.extends("next/core-web-vitals", "plugin:@typescript-eslint/recommended"),
+  { rules: { "prefer-const": "warn" } },
+];
+```
+After the fix, ESLint correctly reports 4 intentional violations (3× `no-explicit-any`, 1× `no-unused-vars`).
+
+**Scaffolder improvement:** The `DomainScaffolder` must generate ESLint config files for all JavaScript/TypeScript demo apps. For ESLint v9+, always use flat config format (`eslint.config.mjs`). Include `@typescript-eslint/recommended` rules to surface the intentional violations.
+
+#### Issue 5: github-auth.json is a placeholder (MEDIUM)
+
+**Problem:** The `github-auth.json` file contains only a comment note, not actual Playwright storage state:
+```json
+{ "_note": "Run: npx playwright codegen --save-storage=github-auth.json github.com" }
+```
+This causes all `playwright-auth` screenshots to fail (Lab 06 Security tab, Lab 07 Actions pages).
+
+**Partial fix:** Captured public-facing pages (Actions tab) without auth. The Security/code-scanning tab shows a 404/login page — requires authenticated Playwright state.
+
+**Scaffolder improvement:** The skill should either:
+1. Generate a bootstrap script that automates `playwright codegen` with interactive auth
+2. Document the auth setup step prominently in Lab 00
+3. Pre-capture authenticated screenshots during the scaffolding session when the developer is already authenticated
+
+#### Issue 6: Java/Gradle not installed — Lab 04 screenshots degraded (MEDIUM)
+
+**Problem:** Java JDK and Gradle are not installed on the development machine. Lab 04 screenshots show "gradlew not found" instead of actual build output.
+
+**Fix:** Added graceful fallback messaging in the manifest commands:
+```powershell
+if (Test-Path gradlew.bat) { .\gradlew.bat build ... } 
+else { Write-Host 'gradlew not found - Java/Gradle must be installed' }
+```
+
+**Scaffolder improvement:** The capture script could check prerequisites before attempting capture and skip/warn rather than produce misleading screenshots.
+
+#### Issue 7: Lab 06 used bash syntax for SARIF upload (MEDIUM)
+
+**Problem:** The SARIF upload command in Lab 06 Step 2 used bash-only syntax:
+```bash
+SARIF_CONTENT=$(gzip -c reports/complexity-001.sarif | base64 -w0)
+```
+
+**Fix:** Replaced with PowerShell equivalent using `[System.IO.Compression.GZipStream]` and `[Convert]::ToBase64String()`.
+
+**Scaffolder improvement:** All lab commands should use PowerShell syntax since the workshop targets Windows/PowerShell as the primary shell. The skill should never generate bash-only commands in lab steps.
+
+#### Issue 8: Labs missing working directory context (MEDIUM)
+
+**Problem:** Labs 01–06 tell students to `cd cq-demo-app-NNN` without explaining that these directories live inside the `code-quality-scan-demo-app` repository. A student who hasn't cloned that repo would be confused.
+
+**Fix:** Added a callout box at the start of each lab's Steps section:
+> **Working Directory:** These commands run from the root of your `code-quality-scan-demo-app` clone.
+
+**Scaffolder improvement:** The skill should include context-setting callouts in every lab that references resources from outside the workshop repo.
+
+#### Issue 9: Lab 04 used Unix-style Gradle wrapper path (LOW)
+
+**Problem:** `./gradlew build` is Unix syntax. On Windows, students need `.\gradlew.bat build`.
+
+**Fix:** Added cross-platform commands showing both Windows and macOS/Linux variants.
+
+**Scaffolder improvement:** Generate platform-aware commands with both variants shown.
+
+#### Issue 10: No screenshots embedded in lab markdown (LOW)
+
+**Problem:** The lab markdown files had no `![image]()` references. All 28 screenshots existed only as empty image directories with README.md placeholders.
+
+**Fix:** Added screenshot references at relevant steps in each lab file (labs 00–07).
+
+**Scaffolder improvement:** The skill should auto-generate `![alt text](../images/lab-NN/screenshot-name.png)` references in lab markdown files, corresponding to entries in `screenshot-manifest.json`.
+
+### Screenshot Capture Results
+
+| Lab | Screenshots | Status | Notes |
+|-----|-------------|--------|-------|
+| Lab 00 | 7 | ✅ All correct | Tool versions showing correctly |
+| Lab 01 | 3 | ✅ All correct | Demo app matrix, tree, violation summary |
+| Lab 02 | 3 | ✅ All correct | ESLint violations detected (after config fix) |
+| Lab 03 | 3 | ✅ All correct | Ruff violations, pytest coverage (24%), SARIF output |
+| Lab 04 | 2 | ⚠️ Degraded | Java not installed — shows fallback message |
+| Lab 05 | 3 | ✅ All correct | dotnet build warnings, lizard scan, SARIF structure |
+| Lab 06 | 3 | ⚠️ Partial | SARIF structure ✅, Security tab shows login (no auth) |
+| Lab 07 | 4 | ✅ Mostly correct | Actions pages captured; scan workflow shows "no runs yet" |
+| **Total** | **28** | **23 good, 5 degraded** | |
+
+### Commits Made
+
+1. **`code-quality-scan-demo-app`**: `a0fed4a` — Add ESLint flat config for cq-demo-app-004
+2. **`code-quality-scan-workshop`**: `a95d803` — Fix GitHub lab markdown (working dir notes, screenshots, cross-platform commands)
+3. **`code-quality-scan-workshop`**: `57740b3` — Capture 28 GitHub lab screenshots and fix capture infrastructure
+
+### Scaffolder Improvement Summary
+
+The following improvements to the `domain-scaffolding` skill would eliminate the need for these manual fixes in future scaffold runs:
+
+| Priority | Improvement | Issues Prevented |
+|----------|-------------|-----------------|
+| **P0** | Generate ESLint config for JS/TS apps | #4 |
+| **P0** | Use PowerShell syntax in all manifest commands | #1, #7 |
+| **P0** | Set working directory context in manifest entries | #2 |
+| **P1** | Auto-generate screenshot references in lab markdown | #10 |
+| **P1** | Include working directory callouts in labs | #8 |
+| **P1** | Handle Python Scripts PATH in capture script | #3 |
+| **P1** | Generate Playwright auth bootstrap script | #5 |
+| **P2** | Show cross-platform command variants | #9 |
+| **P2** | Pre-check tool prerequisites before capture | #6 |
