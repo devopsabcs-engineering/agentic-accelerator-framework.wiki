@@ -309,6 +309,8 @@ corrections below during every edit pass:
 | Informal notes ("still need to check", "stuff getting created") | Not reader-facing | Rewrite as professional narrative explaining the verification finding |
 | Missing heading structure | Flat list of screenshots | Group into H3 subsections by logical topic |
 | `alt="image"` | Fails accessibility and discoverability | OCR the screenshot and describe UI, visible text, and action |
+| Raw code block used as observation log | Not structured | Convert to blockquote callout with numbered observations |
+| Azure portal walkthrough with no step labeling | Steps are unclear | Number the steps, describe what to click, and what to copy |
 
 ## Post-Scaffolding Verification Pages
 
@@ -325,6 +327,8 @@ requires manual completion. Structure verification pages using this pattern:
    rendering or configuration issues
 4. **Next steps checklist** — Numbered list of manual actions required
    before the domain reaches parity with existing domains
+5. **Critical observations** — Use a blockquote with numbered items for
+   deployment or workflow improvements discovered during verification
 
 ### Known Scaffolding Gaps
 
@@ -341,6 +345,32 @@ when they occur:
   requires a JS include or pre-rendered SVGs
 * **Screenshot capture** — `capture-screenshots.ps1` must run after demo
   apps are deployed, not during scaffolding
+* **Missing deploy workflows** — Individual sample app repositories may lack
+  `deploy.yml` workflows that `deploy-all.yml` expects to call
+* **Sequential deployment** — `deploy-all.yml` deploys apps one at a time;
+  should use a matrix strategy for parallel execution
+* **Silent failure masking** — `deploy-all.yml` may report success even when
+  individual deployments fail; needs `fail-fast` or per-job status checks
+* **Missing workflow summary** — Deployed app URLs are not published to the
+  GitHub Actions job summary; Accessibility and FinOps domains include these
+
+### Bootstrap and Deployment Learnings
+
+The bootstrap and deployment process consistently surfaces these issues.
+Document them as part of any verification or journey page:
+
+* **Script execution order matters** — `setup-oidc.ps1` must run before
+  `bootstrap-demo-apps.ps1`, which must complete before `deploy-all.yml`
+* **Idempotency is critical** — Both bootstrap scripts must be safe to
+  re-run without duplicating resources. Use `az ad app list --filter` and
+  `gh repo view --json` guard checks before creating resources
+* **Subscription-scope RBAC chicken-or-egg** — The OIDC app registration
+  may need subscription-level Contributor because the target resource group
+  does not exist yet. Document this as a POC trade-off and recommend
+  pre-creating the resource group in production
+* **Iterative debugging is normal** — Bootstrap scripts rarely work on the
+  first run. Document each error and fix as a subsection to help future
+  users anticipate the same issues
 
 ## SARIF and Standards Context
 

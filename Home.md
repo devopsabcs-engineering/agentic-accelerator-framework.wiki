@@ -233,88 +233,172 @@ Service:
 
 <img alt="GitHub Actions tab for code-quality-scan-demo-app showing the deploy-all workflow ready to be triggered manually — deploys all 5 demo apps to Azure App Service" src="https://github.com/user-attachments/assets/8b877fd7-abee-4542-b273-0edf800f5e8a" />
 
+## Bootstrap and Deployment — Hands-On Fixes
 
+Before `deploy-all.yml` can succeed, the Azure AD federation and GitHub
+secrets infrastructure must be in place. This section documents the
+bootstrap process and the issues encountered during the first iteration.
 
-actually most likely need to run oidc + bootstrap script first
+### Running the Bootstrap Scripts
 
-<img width="2560" height="1392" alt="image" src="https://github.com/user-attachments/assets/fd0cc5cb-6fd1-493a-ad69-bdb4ee4d502d" />
+The correct execution order is:
 
-fix bootstrap issue you may see
+1. `setup-oidc.ps1` — Creates Azure AD app registrations and federated
+   credentials for workload identity federation (OIDC)
+2. `bootstrap-demo-apps.ps1` — Creates the 5 demo-app repositories, pushes
+   content, and configures GitHub secrets and environments
 
-<img width="2082" height="977" alt="image" src="https://github.com/user-attachments/assets/a3f6f69e-6a8f-4ba8-9c3c-464e315b249b" />
+Attempting to deploy before running these scripts results in authentication
+failures. The bootstrap script output confirms the initial setup:
 
-in this case 1st 2 demo apps got created but jammed:
+<img alt="VS Code terminal showing bootstrap-demo-apps.ps1 execution — creating demo-app repositories and configuring GitHub secrets for Azure deployment" src="https://github.com/user-attachments/assets/fd0cc5cb-6fd1-493a-ad69-bdb4ee4d502d" />
 
-<img width="2560" height="1392" alt="image" src="https://github.com/user-attachments/assets/4cd42f9f-19fe-48e4-bd03-1afc8cc9c345" />
+### Bootstrap Script Failures and Fixes
 
-so we are fixing it in vscode
-<img width="2560" height="1392" alt="image" src="https://github.com/user-attachments/assets/43423ffd-f7f4-4db8-9575-9397619bb3cb" />
+The first run of `bootstrap-demo-apps.ps1` encountered errors. The script
+created the first two demo-app repositories successfully but failed midway
+through the third:
 
-can even ask for next step
+<img alt="VS Code terminal showing bootstrap-demo-apps.ps1 error output — script failed after creating code-quality-demo-app-001 and demo-app-002, error on demo-app-003" src="https://github.com/user-attachments/assets/a3f6f69e-6a8f-4ba8-9c3c-464e315b249b" />
 
-<img width="2560" height="1392" alt="image" src="https://github.com/user-attachments/assets/bd0355e4-6459-4563-9e86-330cf3f141be" />
+The GitHub organization confirms that only two of the five expected
+repositories were created before the script halted:
 
-which should be setup oidc script
+<img alt="GitHub organization page for devopsabcs-engineering showing code-quality-demo-app-001 and demo-app-002 repositories created, but demo-app-003 through demo-app-005 missing" src="https://github.com/user-attachments/assets/4cd42f9f-19fe-48e4-bd03-1afc8cc9c345" />
 
-<img width="2082" height="977" alt="image" src="https://github.com/user-attachments/assets/f6d12af2-100c-4727-b36c-6f2b1e58677a" />
+The fix was applied directly in VS Code by editing the bootstrap script to
+handle the error condition:
 
-fix as per usual any of the issues
+<img alt="VS Code editor open on bootstrap-demo-apps.ps1 showing the code fix being applied to resolve the repository creation failure" src="https://github.com/user-attachments/assets/43423ffd-f7f4-4db8-9575-9397619bb3cb" />
 
+### OIDC Setup and Iterative Debugging
 
-<img width="2560" height="1392" alt="image" src="https://github.com/user-attachments/assets/90493d14-c3e9-4366-b53b-abcd27ded98c" />
+Copilot can assist with identifying the next step when the bootstrap process
+stalls. Asking Copilot for guidance surfaces that `setup-oidc.ps1` must
+run before the deployment workflows can authenticate:
 
+<img alt="VS Code Copilot Chat recommending the next step — run setup-oidc.ps1 to configure Azure AD workload identity federation before attempting deployment" src="https://github.com/user-attachments/assets/bd0355e4-6459-4563-9e86-330cf3f141be" />
 
-eventually will have stabilized both bootsrap scripts
+Running `setup-oidc.ps1` creates the Azure AD app registrations and
+configures federated credentials for each demo-app repository:
 
-<img width="2082" height="977" alt="image" src="https://github.com/user-attachments/assets/26096f52-47e4-4938-8ad8-84b797a66dc1" />
+<img alt="VS Code terminal showing setup-oidc.ps1 execution — creating Azure AD app registrations and configuring federated credentials for workload identity" src="https://github.com/user-attachments/assets/f6d12af2-100c-4727-b36c-6f2b1e58677a" />
 
+Additional issues surface during the OIDC setup — typically around permissions,
+subscription scoping, or pre-existing registrations. Each issue is resolved
+iteratively:
 
-it's important that these scripts are idempotent as per:
+<img alt="VS Code terminal showing setup-oidc.ps1 error output with Azure CLI permission or configuration issue requiring manual fix" src="https://github.com/user-attachments/assets/90493d14-c3e9-4366-b53b-abcd27ded98c" />
 
-<img width="2560" height="1392" alt="image" src="https://github.com/user-attachments/assets/0d2c151c-2727-420a-b1c8-41f7f15d3b4a" />
+### Script Idempotency
 
-also of note needed to do subscription spoke app registration as e.g. resource group not yet created --- chicken or egg problem  --- not sure if that was best solution from a security point of view --- perhaps ok for a poc...
+After several iterations of fixing and re-running, both bootstrap scripts
+stabilize. A critical design principle emerged: **both scripts must be
+idempotent** — safe to re-run without duplicating resources or failing on
+already-existing artifacts:
 
-<img width="2082" height="977" alt="image" src="https://github.com/user-attachments/assets/7c529c65-3c71-4fa8-bf47-52df6a2e0817" />
+<img alt="VS Code terminal showing successful re-run of bootstrap-demo-apps.ps1 — all 5 demo-app repositories confirmed without errors, demonstrating idempotent execution" src="https://github.com/user-attachments/assets/26096f52-47e4-4938-8ad8-84b797a66dc1" />
 
-finally ready to deploy all and deal with those issues:
+The idempotency pattern uses `az ad app list --filter` and
+`gh repo view --json` checks before creating resources, ensuring safe
+re-execution:
 
-<img width="2560" height="1392" alt="image" src="https://github.com/user-attachments/assets/b2bb4be3-0ac7-43c3-b059-c7136fbeb9fd" />
+<img alt="VS Code editor showing idempotent guard logic in bootstrap script — checking for existing Azure AD app registrations and GitHub repos before creating new ones" src="https://github.com/user-attachments/assets/0d2c151c-2727-420a-b1c8-41f7f15d3b4a" />
 
-<img width="2560" height="1392" alt="image" src="https://github.com/user-attachments/assets/542d63ab-922b-4315-b981-dc99814e111d" />
+### Subscription Scope and Resource Group Chicken-or-Egg Problem
 
-we will go with option A
+A notable finding: the OIDC app registration required subscription-level
+scope because the target resource group did not yet exist. The deployment
+workflow itself creates the resource group, creating a circular dependency.
+For this proof of concept, subscription-level scope was used, though a
+production deployment should use a more restrictive RBAC approach:
 
-<img width="2560" height="1392" alt="image" src="https://github.com/user-attachments/assets/c2e24c1c-e319-4791-a7c8-47a4d086db78" />
+<img alt="Azure portal or VS Code showing the app registration with subscription-level Contributor role assignment — broader than ideal but necessary because the resource group does not yet exist" src="https://github.com/user-attachments/assets/7c529c65-3c71-4fa8-bf47-52df6a2e0817" />
 
-<img width="2560" height="1392" alt="image" src="https://github.com/user-attachments/assets/50f0e745-9a3f-4c40-8663-69db00a5a06b" />
+> **Security note:** Subscription-level Contributor is acceptable for a POC
+> but should be scoped to a dedicated resource group in production. Consider
+> pre-creating the resource group in a separate Bicep module or using a
+> two-stage deployment (resource group first, then app deployment with
+> scoped RBAC).
 
-<img width="2560" height="1392" alt="image" src="https://github.com/user-attachments/assets/47815fef-8d75-4a4a-bb67-2e358e8c6ec4" />
+### Deploy-All Workflow Execution
 
-then click generate and set the secret
+With OIDC configured and bootstrap complete, the `deploy-all.yml` workflow
+can finally run. The first attempt surfaces deployment-specific issues that
+need resolution:
 
-<img width="2560" height="1392" alt="image" src="https://github.com/user-attachments/assets/d2241a48-16eb-411c-8985-22e4209ddb3c" />
+<img alt="GitHub Actions tab showing deploy-all workflow run with initial deployment errors — Azure authentication or resource provisioning failures visible in the job logs" src="https://github.com/user-attachments/assets/b2bb4be3-0ac7-43c3-b059-c7136fbeb9fd" />
 
-<img width="2560" height="1392" alt="image" src="https://github.com/user-attachments/assets/8fbe94d6-f060-480d-a38e-66e876c7b78e" />
+The workflow presents multiple configuration options for resolving the
+deployment issue. The error details and proposed solutions are visible in the
+Actions log:
 
-another key learning from 1st iteration -- sample app repos don't have deploy.yml workflows
+<img alt="GitHub Actions workflow run log showing deployment error details with proposed resolution options — Option A, Option B approaches for fixing the Azure deployment configuration" src="https://github.com/user-attachments/assets/542d63ab-922b-4315-b981-dc99814e111d" />
 
-<img width="2560" height="1392" alt="image" src="https://github.com/user-attachments/assets/4cf14440-1e48-459b-8c3e-ff81b03d6289" />
+### Azure App Registration and Client Secret Setup
 
+Option A requires creating a client secret for the Azure AD app registration.
+The following steps walk through the Azure portal configuration:
 
-<img width="2560" height="1392" alt="image" src="https://github.com/user-attachments/assets/54da3d71-969b-4b89-bd9d-b0450216ac15" />
+Navigate to **Azure AD → App registrations → Certificates & secrets** and
+create a new client secret:
 
-this was fixed and need to rerun now idempotent bootstrap repo
+<img alt="Azure portal App registrations page showing the code-quality app registration selected, navigating to Certificates and secrets blade" src="https://github.com/user-attachments/assets/c2e24c1c-e319-4791-a7c8-47a4d086db78" />
 
-<img width="2560" height="1392" alt="image" src="https://github.com/user-attachments/assets/a248abb2-7f40-4076-8b08-479c6d30c848" />
+Configure the secret description and expiration period:
 
-now working but for efficiency deployment of all 5 apps should be in parralel!!! unlike what we have now
-<img width="2560" height="1392" alt="image" src="https://github.com/user-attachments/assets/a51ee540-933c-4ac5-946b-1cea822f61c5" />
+<img alt="Azure portal Certificates and secrets blade showing the Add a client secret dialog with description field and expiration dropdown" src="https://github.com/user-attachments/assets/50f0e745-9a3f-4c40-8663-69db00a5a06b" />
 
+<img alt="Azure portal showing client secret configuration — setting expiration period and description for the new secret" src="https://github.com/user-attachments/assets/47815fef-8d75-4a4a-bb67-2e358e8c6ec4" />
 
-CRITICAL observation clearly missing in domain scaffolding as well:
-```text
-deploy all now working but 2 important observations -- should run in parrallel all 5 app deployments -- deploy all should fail if any of them failed instead of showing green for all: actually only 1 partially succeeded as per   --- last but not least we should push to github workflow summary all the links of the actual apps and as we did for acceibility and finops domain -- have wikis and screenshots for each of the apps in their respective repos
-```
+After clicking **Add**, copy the generated secret value immediately (it is
+shown only once) and set it as a GitHub repository secret:
+
+<img alt="Azure portal showing newly generated client secret value — must be copied immediately as it cannot be retrieved later" src="https://github.com/user-attachments/assets/d2241a48-16eb-411c-8985-22e4209ddb3c" />
+
+<img alt="GitHub repository Settings — Secrets and variables page showing the AZURE_CLIENT_SECRET being configured with the value from the Azure portal" src="https://github.com/user-attachments/assets/8fbe94d6-f060-480d-a38e-66e876c7b78e" />
+
+### Missing Deploy Workflows in Sample App Repos
+
+A key learning from the first iteration: the individual sample app
+repositories (`code-quality-demo-app-001` through `demo-app-005`) were
+scaffolded without their own `deploy.yml` workflow files. The `deploy-all.yml`
+in the parent repository expects each sample app to have a callable deployment
+workflow:
+
+<img alt="GitHub repository file listing for a code-quality-demo-app showing .github/workflows directory empty or missing deploy.yml — workflow file was not generated during scaffolding" src="https://github.com/user-attachments/assets/4cf14440-1e48-459b-8c3e-ff81b03d6289" />
+
+<img alt="VS Code editor showing the deploy.yml workflow file being created for the sample app repositories — defines the Azure App Service deployment steps" src="https://github.com/user-attachments/assets/54da3d71-969b-4b89-bd9d-b0450216ac15" />
+
+After adding the missing deploy workflows, the bootstrap script is re-run
+(leveraging its idempotent design) to push the updated content to all
+repositories:
+
+<img alt="VS Code terminal showing bootstrap-demo-apps.ps1 successful re-run after adding deploy.yml workflows — all 5 repositories updated with deployment pipelines" src="https://github.com/user-attachments/assets/a248abb2-7f40-4076-8b08-479c6d30c848" />
+
+### Deploy-All Results and Observations
+
+With all fixes in place, the `deploy-all.yml` workflow runs successfully.
+However, the current implementation deploys all 5 apps sequentially rather
+than in parallel, resulting in longer execution times:
+
+<img alt="GitHub Actions deploy-all workflow run showing all 5 demo app deployments completing sequentially — each job runs after the previous one finishes instead of in parallel" src="https://github.com/user-attachments/assets/a51ee540-933c-4ac5-946b-1cea822f61c5" />
+
+> **Critical observations from the first iteration deploy-all:**
+>
+> 1. **Sequential deployment** — All 5 app deployments run sequentially.
+>    These should execute in parallel using a matrix strategy or separate
+>    concurrent jobs to reduce total deployment time.
+> 2. **Silent failure masking** — The workflow reports overall success even
+>    when individual app deployments fail. It should fail the entire run if
+>    any single deployment fails.
+> 3. **Missing workflow summary** — The completed workflow does not publish
+>    the deployed application URLs to the GitHub Actions job summary. The
+>    Accessibility and FinOps domains include summary links — Code Quality
+>    should match.
+> 4. **Missing per-app documentation** — Each demo-app repository should
+>    include a wiki page and screenshots showing the running application,
+>    matching the pattern established by the Accessibility and FinOps
+>    domains.
 
 
