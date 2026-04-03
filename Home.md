@@ -37,5 +37,9 @@ not yet in workshop repo
 
 <img width="2082" height="977" alt="image" src="https://github.com/user-attachments/assets/ee6712da-31b4-488c-997e-c83687bf83bd" />
 
+starting to create demo apps:
+
+<img width="2560" height="1392" alt="image" src="https://github.com/user-attachments/assets/af7569c7-20ed-4416-98a2-520f051ecca8" />
+
 
 
