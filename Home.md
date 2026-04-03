@@ -239,5 +239,9 @@ actually most likely need to run oidc + bootstrap script first
 
 <img width="2560" height="1392" alt="image" src="https://github.com/user-attachments/assets/fd0cc5cb-6fd1-493a-ad69-bdb4ee4d502d" />
 
+fix bootstrap issue you may see
+
+<img width="2082" height="977" alt="image" src="https://github.com/user-attachments/assets/a3f6f69e-6a8f-4ba8-9c3c-464e315b249b" />
+
 
 
