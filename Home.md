@@ -143,4 +143,13 @@ automation, and workshop labs:
 
 ## Verification of What Was Done in First Iteration
 
+still need to manual check template repository
 
+<img width="2560" height="1392" alt="image" src="https://github.com/user-attachments/assets/827811a6-b459-4b78-80e8-aa958ba72ac9" />
+
+
+github pages needs to be enabled in workshop repo
+
+<img width="2560" height="1392" alt="image" src="https://github.com/user-attachments/assets/d44f5e09-f3f6-4021-b101-950bbfc284fe" />
+
+<img width="2560" height="1392" alt="image" src="https://github.com/user-attachments/assets/b13e9c82-55ab-44ef-b288-17826cc987c7" />
