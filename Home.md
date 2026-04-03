@@ -446,3 +446,7 @@ green status across all jobs:
 > `DomainScaffolder` agent (and the `domain-scaffolding` skill) should be
 > improved to reduce the number of manual iterations required in future
 > scaffold runs.
+
+## Auto documentation of first iteration to fix workshop with labs
+
+let copilot enter info here
