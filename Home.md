@@ -308,4 +308,8 @@ this was fixed and need to rerun now idempotent bootstrap repo
 
 <img width="2560" height="1392" alt="image" src="https://github.com/user-attachments/assets/a248abb2-7f40-4076-8b08-479c6d30c848" />
 
+now working but for efficiency deployment of all 5 apps should be in parralel!!! unlike what we have now
+<img width="2560" height="1392" alt="image" src="https://github.com/user-attachments/assets/a51ee540-933c-4ac5-946b-1cea822f61c5" />
+
+
 
