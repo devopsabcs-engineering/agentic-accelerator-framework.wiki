@@ -57,3 +57,11 @@ and labs and lab folder
 
 <img width="2560" height="1392" alt="image" src="https://github.com/user-attachments/assets/57aef4ee-4562-46bb-a3f6-bb4843b93f51" />
 
+ends with task complete -- didn't take too long
+
+<img width="2082" height="977" alt="image" src="https://github.com/user-attachments/assets/8c0d19dd-e764-475c-aa57-6b4a9fca84b2" />
+
+
+## Verification of what was done in first iteration
+
+
