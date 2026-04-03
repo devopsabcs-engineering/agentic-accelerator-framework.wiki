@@ -20,4 +20,11 @@ will use subagents as a lot of work
 
 <img width="2082" height="977" alt="image" src="https://github.com/user-attachments/assets/3b4e7a05-fcee-4cbc-8293-63365444c647" />
 
+going at it
+
+<img width="2082" height="977" alt="image" src="https://github.com/user-attachments/assets/b86075b0-516f-4edb-acec-0aefb1d411cf" />
+
+<img width="2496" height="1592" alt="image" src="https://github.com/user-attachments/assets/4a40eb44-6ae8-4a26-b8d4-e3a3b1336e67" />
+
+
 
