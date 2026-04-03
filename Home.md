@@ -294,3 +294,6 @@ we will go with option A
 then click generate and set the secret
 
 <img width="2560" height="1392" alt="image" src="https://github.com/user-attachments/assets/d2241a48-16eb-411c-8985-22e4209ddb3c" />
+
+<img width="2560" height="1392" alt="image" src="https://github.com/user-attachments/assets/8fbe94d6-f060-480d-a38e-66e876c7b78e" />
+
