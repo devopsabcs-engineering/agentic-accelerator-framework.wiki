@@ -267,3 +267,8 @@ fix as per usual any of the issues
 eventually will have stabilized both bootsrap scripts
 
 <img width="2082" height="977" alt="image" src="https://github.com/user-attachments/assets/26096f52-47e4-4938-8ad8-84b797a66dc1" />
+
+
+it's important that these scripts are idempotent as per:
+
+<img width="2560" height="1392" alt="image" src="https://github.com/user-attachments/assets/0d2c151c-2727-420a-b1c8-41f7f15d3b4a" />
