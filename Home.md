@@ -158,5 +158,10 @@ should trigger pipeline
 
 <img width="2560" height="1392" alt="image" src="https://github.com/user-attachments/assets/e86d816a-47df-4a4c-9f9e-a4406a6eaf9a" />
 
+we see the lab fully done but with mermaid issues running diagrams
+
+<img width="2560" height="1392" alt="image" src="https://github.com/user-attachments/assets/4d9ba77f-1e44-4211-9a14-ac2d11a4a045" />
+
+and no screenshot yet!!!
 
 
