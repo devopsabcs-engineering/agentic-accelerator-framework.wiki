@@ -153,3 +153,10 @@ github pages needs to be enabled in workshop repo
 <img width="2560" height="1392" alt="image" src="https://github.com/user-attachments/assets/d44f5e09-f3f6-4021-b101-950bbfc284fe" />
 
 <img width="2560" height="1392" alt="image" src="https://github.com/user-attachments/assets/b13e9c82-55ab-44ef-b288-17826cc987c7" />
+
+should trigger pipeline
+
+<img width="2560" height="1392" alt="image" src="https://github.com/user-attachments/assets/e86d816a-47df-4a4c-9f9e-a4406a6eaf9a" />
+
+
+
