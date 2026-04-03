@@ -41,5 +41,8 @@ starting to create demo apps:
 
 <img width="2560" height="1392" alt="image" src="https://github.com/user-attachments/assets/af7569c7-20ed-4416-98a2-520f051ecca8" />
 
+c# then python then java
+
+<img width="2082" height="977" alt="image" src="https://github.com/user-attachments/assets/9e738fc4-bc15-4e5a-ac6d-9c89e0167c6a" />
 
 
