@@ -143,35 +143,95 @@ automation, and workshop labs:
 
 ## Verification of What Was Done in First Iteration
 
-still need to manual check template repository
+After the DomainScaffolder completes, manual verification is essential.
+Agentic scaffolding produces the bulk of the artifacts, but several
+configuration steps require human review before the repositories are
+production-ready. The checklist below documents each finding from the first
+iteration.
 
-<img width="2560" height="1392" alt="image" src="https://github.com/user-attachments/assets/827811a6-b459-4b78-80e8-aa958ba72ac9" />
+### Template Repository Flag
 
+The `code-quality-scan-workshop` repository was created as a regular repo
+instead of a GitHub template repository. The "Template repository" checkbox
+in **Settings → General** must be enabled manually so that new workshop
+instances can be created via **Use this template**:
 
-github pages needs to be enabled in workshop repo
+<img alt="GitHub repository Settings page for code-quality-scan-workshop showing the Template repository checkbox unchecked — needs to be enabled manually" src="https://github.com/user-attachments/assets/827811a6-b459-4b78-80e8-aa958ba72ac9" />
 
-<img width="2560" height="1392" alt="image" src="https://github.com/user-attachments/assets/d44f5e09-f3f6-4021-b101-950bbfc284fe" />
+### GitHub Pages Enablement
 
-<img width="2560" height="1392" alt="image" src="https://github.com/user-attachments/assets/b13e9c82-55ab-44ef-b288-17826cc987c7" />
+GitHub Pages was not enabled on the workshop repository during scaffolding.
+Navigate to **Settings → Pages** and select the deployment branch (typically
+`main` or `gh-pages`) and folder (`/docs` or root) to activate the workshop
+site:
 
-should trigger pipeline
+<img alt="GitHub Pages settings for code-quality-scan-workshop showing Pages not yet enabled — Source dropdown set to None" src="https://github.com/user-attachments/assets/d44f5e09-f3f6-4021-b101-950bbfc284fe" />
 
-<img width="2560" height="1392" alt="image" src="https://github.com/user-attachments/assets/e86d816a-47df-4a4c-9f9e-a4406a6eaf9a" />
+Once Pages is enabled and the source branch is configured, GitHub deploys the
+Jekyll-based site. The Pages settings page confirms the deployment URL:
 
-we see the lab fully done but with mermaid issues running diagrams
+<img alt="GitHub Pages settings after enabling Pages — deployment source configured, site URL shown as devopsabcs-engineering.github.io/code-quality-scan-workshop" src="https://github.com/user-attachments/assets/b13e9c82-55ab-44ef-b288-17826cc987c7" />
 
-<img width="2560" height="1392" alt="image" src="https://github.com/user-attachments/assets/4d9ba77f-1e44-4211-9a14-ac2d11a4a045" />
+### Pipeline Trigger Verification
 
-and no screenshot yet!!!
+Enabling Pages should trigger the initial GitHub Actions deployment pipeline.
+Check the **Actions** tab to confirm the workflow runs successfully. The first
+run builds and deploys the Jekyll site:
 
-finally both repos have no tags and perhaps no description AND no links e.g. to the lab github pages in the about section top right of github repo:
-<img width="2560" height="1392" alt="image" src="https://github.com/user-attachments/assets/aa361b08-b259-473b-929b-9764992f3bc2" />
+<img alt="GitHub Actions tab for code-quality-scan-workshop showing the Pages deployment workflow triggered after enabling GitHub Pages" src="https://github.com/user-attachments/assets/e86d816a-47df-4a4c-9f9e-a4406a6eaf9a" />
 
-### Next critical next steps MANUAL
+### Lab Rendering and Mermaid Diagram Issues
 
-run deploy all DEMO apps
+The workshop labs render on GitHub Pages, but Mermaid diagrams embedded in the
+Markdown do not display correctly. GitHub Pages' default Jekyll renderer does
+not support Mermaid natively — a custom plugin, JavaScript include, or
+pre-rendered SVG approach is needed. Screenshots are also missing at this
+stage since `capture-screenshots.ps1` has not been executed yet:
 
-<img width="2560" height="1392" alt="image" src="https://github.com/user-attachments/assets/8b877fd7-abee-4542-b273-0edf800f5e8a" />
+<img alt="GitHub Pages rendering of a workshop lab showing lab content fully rendered but Mermaid diagram blocks displaying as raw code instead of diagrams — screenshot placeholders also empty" src="https://github.com/user-attachments/assets/4d9ba77f-1e44-4211-9a14-ac2d11a4a045" />
+
+> **Known issues from first iteration:**
+>
+> * Mermaid diagrams render as raw code blocks — need Mermaid JS include or
+>   pre-rendered SVGs
+> * Screenshot placeholders are empty — run `capture-screenshots.ps1` after
+>   demo apps are deployed
+
+### Repository Metadata Gaps
+
+Both the `code-quality-scan-demo-app` and `code-quality-scan-workshop`
+repositories are missing several metadata items that the existing
+Accessibility and FinOps domains have:
+
+* **No topics/tags** — Add relevant GitHub topics (`code-quality`, `sarif`,
+  `github-copilot`, `agentic-ai`, `workshop`, etc.)
+* **No description** — Set the repository description in **Settings → General**
+* **No website link** — Add the GitHub Pages URL to the **About** section
+  (top-right of the repo page) so users can discover the workshop site
+
+<img alt="GitHub repository About section for code-quality-scan-workshop showing empty Description, no Website URL, and no Topics — all need to be populated for discoverability" src="https://github.com/user-attachments/assets/aa361b08-b259-473b-929b-9764992f3bc2" />
+
+### Next Steps: Manual Actions Required
+
+The following actions must be completed manually before the Code Quality domain
+reaches full parity with the existing Accessibility and FinOps domains:
+
+1. **Enable the template flag** on `code-quality-scan-workshop`
+2. **Add repository topics, description, and website URL** to both repos
+3. **Fix Mermaid rendering** — add a Mermaid JS include to the Jekyll layout
+   or pre-render diagrams as SVGs
+4. **Run `deploy-all.yml`** — deploy all 5 demo apps to Azure so the scanner
+   targets are live
+5. **Run `capture-screenshots.ps1`** — capture all workshop screenshots after
+   demo apps are deployed
+6. **Run bootstrap scripts** (`setup-oidc.ps1`, `bootstrap-demo-apps.ps1`) if
+   Azure AD federation has not been configured
+
+The deploy-all workflow is available in the demo-app repository's **Actions**
+tab. Trigger it manually to provision all 5 sample applications to Azure App
+Service:
+
+<img alt="GitHub Actions tab for code-quality-scan-demo-app showing the deploy-all workflow ready to be triggered manually — deploys all 5 demo apps to Azure App Service" src="https://github.com/user-attachments/assets/8b877fd7-abee-4542-b273-0edf800f5e8a" />
 
 
 

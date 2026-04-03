@@ -120,6 +120,11 @@ browser or GitHub renderer handle responsive sizing.
 When editing existing pages, actively search for and strip any `width="..."` or
 `height="..."` attributes from `<img>` tags.
 
+**Enforcement:** Before committing any wiki edit, run a global search for
+`width=` and `height=` inside `<img>` tags across the entire file. New content
+pasted from GitHub issue bodies or browser screenshots almost always includes
+dimensions. Strip them immediately — do not leave this for a follow-up edit.
+
 ### Descriptive Alt Text (OCR-Driven)
 
 Every screenshot MUST have a descriptive `alt` attribute that summarizes the
@@ -259,13 +264,23 @@ Use these exact terms consistently:
 When updating the wiki:
 
 1. **Read the existing page** before editing — understand current content
-2. **Strip dimensions** from any `<img>` tags encountered
-3. **Add descriptive alt text** based on visible screenshot content
-4. **Wrap screenshots in narrative context** — never leave images bare
-5. **Maintain sidebar** — update `_Sidebar.md` when adding new pages
-6. **Cross-reference** — link related pages and main-repo documentation
-7. **Verify links** — ensure image URLs resolve and wiki links use correct
+2. **Strip dimensions** from any `<img>` tags encountered — search the
+   entire file for `width=` and `height=` before finishing
+3. **Replace generic alt text** (`alt="image"`, `alt="screenshot"`) with
+   OCR-driven descriptive alt text
+4. **Wrap screenshots in narrative context** — never leave images bare;
+   add a paragraph before (trigger/context) and after (observation/next)
+5. **Rewrite informal notes** — convert casual shorthand ("stuff getting
+   created", "didn't take too long") into professional narrative prose
+6. **Add heading structure** — group related screenshots under H3
+   subsections; never have more than 2 consecutive screenshots without
+   a heading
+7. **Maintain sidebar** — update `_Sidebar.md` when adding new pages
+8. **Cross-reference** — link related pages and main-repo documentation
+9. **Verify links** — ensure image URLs resolve and wiki links use correct
    page names
+10. **Final scan** — before committing, grep the file for `width=`,
+    `height=`, and `alt="image"` to catch any missed instances
 
 ## Content Expansion Guidelines
 
@@ -281,6 +296,51 @@ When fleshing out sparse pages (like the current Home.md), follow this process:
    DIY guide, agent patterns)
 6. **Create separate pages** for lengthy sections — keep Home.md as an
    overview with links to detail pages
+
+### Common Patterns in Sparse Wiki Content
+
+User-authored wiki entries frequently exhibit these patterns. Apply the
+corrections below during every edit pass:
+
+| Pattern | Problem | Fix |
+|---------|---------|-----|
+| `<img width="2560" height="1392" alt="image" ...>` | Fixed dimensions + generic alt | Strip `width`/`height`, write descriptive alt text |
+| Bare screenshot with one-line caption | No narrative context | Add a paragraph before (what triggered this) and after (what to observe) |
+| Informal notes ("still need to check", "stuff getting created") | Not reader-facing | Rewrite as professional narrative explaining the verification finding |
+| Missing heading structure | Flat list of screenshots | Group into H3 subsections by logical topic |
+| `alt="image"` | Fails accessibility and discoverability | OCR the screenshot and describe UI, visible text, and action |
+
+## Post-Scaffolding Verification Pages
+
+Verification sections document what the agent produced versus what still
+requires manual completion. Structure verification pages using this pattern:
+
+1. **Introduction** — State that verification is manual and explain why
+   (agentic output is non-deterministic)
+2. **Per-finding subsections** — One H3 per issue found, with:
+   * Description of the expected state
+   * Screenshot showing the current (incorrect) state
+   * What needs to be done to fix it
+3. **Known issues callout** — Use a blockquote (`>`) to list known
+   rendering or configuration issues
+4. **Next steps checklist** — Numbered list of manual actions required
+   before the domain reaches parity with existing domains
+
+### Known Scaffolding Gaps
+
+The `DomainScaffolder` agent consistently misses several configuration steps
+that require GitHub UI or CLI actions outside the file system. Document these
+when they occur:
+
+* **Template repository flag** — `gh repo edit --template` or Settings UI
+* **GitHub Pages enablement** — Settings → Pages source branch selection
+* **Repository topics/tags** — `gh repo edit --add-topic` or About section
+* **Repository description** — `gh repo edit --description`
+* **About section website URL** — `gh repo edit --homepage`
+* **Mermaid diagram rendering** — Jekyll does not support Mermaid natively;
+  requires a JS include or pre-rendered SVGs
+* **Screenshot capture** — `capture-screenshots.ps1` must run after demo
+  apps are deployed, not during scaffolding
 
 ## SARIF and Standards Context
 
