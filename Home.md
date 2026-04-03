@@ -277,3 +277,10 @@ also of note needed to do subscription spoke app registration as e.g. resource g
 
 <img width="2082" height="977" alt="image" src="https://github.com/user-attachments/assets/7c529c65-3c71-4fa8-bf47-52df6a2e0817" />
 
+finally ready to deploy all and deal with those issues:
+
+<img width="2560" height="1392" alt="image" src="https://github.com/user-attachments/assets/b2bb4be3-0ac7-43c3-b059-c7136fbeb9fd" />
+
+<img width="2560" height="1392" alt="image" src="https://github.com/user-attachments/assets/542d63ab-922b-4315-b981-dc99814e111d" />
+
+
