@@ -9,3 +9,8 @@ let us try it in copilot automode
 while monitoring it in vs code as well 
 <img width="2560" height="1392" alt="image" src="https://github.com/user-attachments/assets/5ea33cc3-9894-479a-be27-33ffcb1c5814" />
  or in newly created repos
+
+## non deterministic journey #1
+
+<img width="2082" height="977" alt="image" src="https://github.com/user-attachments/assets/3004b4e6-6e4c-42ac-ba3f-5cf03148ff9f" />
+
